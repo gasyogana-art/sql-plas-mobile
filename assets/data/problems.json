@@ -66,7 +66,7 @@
         ]
       },
       {
-        "text": "6. Which keyword is represents continuous assignment statements?",
+        "text": "6. Which keyword represents continuous assignment statements?",
         "placeholder": "6",
         "blank_index": 6,
         "options": [
@@ -359,7 +359,7 @@
         ]
       },
       {
-        "text": "2. Which keyword is used to declare ports in Verilog code that sending signals to the external environment?",
+        "text": "2. Which keyword is used to declare ports in Verilog code that send signals to the external environment?",
         "placeholder": "9",
         "blank_index": 9,
         "options": [
@@ -1284,7 +1284,7 @@
         ]
       },
       {
-        "text": "5.What is the operator between a ,b (&,|,^)?",
+        "text": "5. What is the operator between a and b (&, |, ^)?",
         "placeholder": "5",
         "blank_index": 5,
         "options": [
@@ -1400,7 +1400,7 @@
         ]
       },
       {
-        "text": "5.What is the operator between a ,b (&,|,^)?",
+        "text": "5. What is the operator between a and b (&, |, ^)?",
         "placeholder": "5",
         "blank_index": 5,
         "options": [
@@ -1533,7 +1533,7 @@
         ]
       },
       {
-        "text": "5. In combinational logic, signals in the sensitivity list are typically declared as wire.(T/F)",
+        "text": "5. In combinational logic, signals in the sensitivity list are typically declared as wire. (T/F)",
         "placeholder": "5",
         "blank_index": 5,
         "options": [
@@ -1608,7 +1608,7 @@
     "code_template": "Please select one of \"reg\" and \"wire\" and fill in the spaces below.",
     "questions": [
       {
-        "text": "1. In an always block, variables assigned values must be declared as .",
+        "text": "1. In an always block, variables assigned values must be declared as _____.",
         "placeholder": "1",
         "blank_index": 1,
         "options": [
@@ -1619,7 +1619,7 @@
         ]
       },
       {
-        "text": "2. The default type for undeclared signals in Verilog is .",
+        "text": "2. The default type for undeclared signals in Verilog is _____.",
         "placeholder": "2",
         "blank_index": 2,
         "options": [
@@ -1630,7 +1630,7 @@
         ]
       },
       {
-        "text": "3. For combinational logic described using an assign statement, the output signal should be declared as .",
+        "text": "3. For combinational logic described using an assign statement, the output signal should be declared as _____.",
         "placeholder": "3",
         "blank_index": 3,
         "options": [
@@ -1641,7 +1641,7 @@
         ]
       },
       {
-        "text": "4. To store the state in a flip-flop or register, the signal type should be .",
+        "text": "4. To store the state in a flip-flop or register, the signal type should be _____.",
         "placeholder": "4",
         "blank_index": 4,
         "options": [
@@ -1652,7 +1652,7 @@
         ]
       },
       {
-        "text": "5. In a sensitivity list for combinational logic, signals that are part of the condition must be of type .",
+        "text": "5. In a sensitivity list for combinational logic, signals that are part of the condition must be of type _____.",
         "placeholder": "5",
         "blank_index": 5,
         "options": [
@@ -1663,7 +1663,7 @@
         ]
       },
       {
-        "text": "6. When you need to hold a value across clock cycles, the signal must be declared as .",
+        "text": "6. When you need to hold a value across clock cycles, the signal must be declared as _____.",
         "placeholder": "6",
         "blank_index": 6,
         "options": [
@@ -1674,7 +1674,7 @@
         ]
       },
       {
-        "text": "7. For a multiplexer output defined using an always @(*) block, the output should be declared as .",
+        "text": "7. For a multiplexer output defined using an always @(*) block, the output should be declared as _____.",
         "placeholder": "7",
         "blank_index": 7,
         "options": [
@@ -1937,7 +1937,7 @@
         ]
       },
       {
-        "text": "6. Which data type is used in the third module for output \"y\"? <!--",
+        "text": "6. Which data type is used in the third module for output \"y\"?",
         "placeholder": "6",
         "blank_index": 6,
         "options": [
@@ -2154,7 +2154,7 @@
         ]
       },
       {
-        "text": "2. For the [blank1], which operation is use for a and b to output y?(|,&,^)",
+        "text": "2. For [blank1], which operation is used for a and b to output y? (|, &, ^)",
         "placeholder": "5",
         "blank_index": 5,
         "options": [
@@ -2251,7 +2251,7 @@
         ]
       },
       {
-        "text": "2. For the [blank1], which operation is use for a and b to output y?(|,&,^)",
+        "text": "2. For [blank1], which operation is used for x and y to output z? (|, &, ^)",
         "placeholder": "7",
         "blank_index": 7,
         "options": [

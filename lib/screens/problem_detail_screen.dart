@@ -268,35 +268,46 @@ class _ProblemDetailScreenState extends State<ProblemDetailScreen> {
   }
 
   Widget _buildQuestionsSection() {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                const Icon(Icons.help_outline, size: 18, color: AppTheme.primary),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    'Questions (${_currentProblem.questions.length})',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14,
-                    ),
+    final totalQ = _currentProblem.questions.length;
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: Colors.grey.shade300),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.03),
+            blurRadius: 4,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.help_outline, size: 18, color: AppTheme.primary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Questions ($totalQ)',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
                   ),
                 ),
-              ],
-            ),
-            const Divider(height: 20),
-            ...List.generate(_currentProblem.questions.length, (idx) {
-              final q = _currentProblem.questions[idx];
-              final blankIndex = q.blankIndex ?? (idx + 1);
-              return _buildQuestionItem(q, blankIndex);
-            }),
-          ],
-        ),
+              ),
+            ],
+          ),
+          const Divider(height: 20),
+          ...List.generate(totalQ, (idx) {
+            final q = _currentProblem.questions[idx];
+            final blankIndex = q.blankIndex ?? (idx + 1);
+            return _buildQuestionItem(q, blankIndex, idx + 1, totalQ);
+          }),
+        ],
       ),
     );
   }
@@ -367,62 +378,91 @@ class _ProblemDetailScreenState extends State<ProblemDetailScreen> {
               statusTextColor = evalResult.isCorrect ? const Color(0xFF0F5132) : const Color(0xFF842029);
             }
 
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 12),
+            return Container(
+              margin: const EdgeInsets.only(bottom: 14),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFBFBFD),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: const Color(0xFFE2E8F0)),
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Wrap(
+                    alignment: WrapAlignment.spaceBetween,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     spacing: 8,
-                    runSpacing: 4,
+                    runSpacing: 6,
                     children: [
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                         decoration: BoxDecoration(
-                          color: Colors.grey.shade200,
-                          borderRadius: BorderRadius.circular(4),
+                          color: AppTheme.primary.withValues(alpha: 0.1),
+                          borderRadius: BorderRadius.circular(6),
+                          border: Border.all(color: AppTheme.primary.withValues(alpha: 0.2)),
                         ),
                         child: Text(
                           'Blank [${blank.placeholder}]',
                           style: const TextStyle(
                             fontFamily: 'monospace',
                             fontWeight: FontWeight.bold,
-                            fontSize: 11.5,
+                            fontSize: 12,
+                            color: AppTheme.primary,
                           ),
                         ),
                       ),
-                      if (currentVal.isNotEmpty) ...[
+                      if (currentVal.isNotEmpty)
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+                          constraints: const BoxConstraints(maxWidth: 220),
                           decoration: BoxDecoration(
                             color: statusBg,
                             border: Border.all(color: statusBorder),
-                            borderRadius: BorderRadius.circular(4),
+                            borderRadius: BorderRadius.circular(6),
                           ),
-                          child: Text(
-                            currentVal,
-                            style: TextStyle(
-                              fontFamily: 'monospace',
-                              fontWeight: FontWeight.bold,
-                              color: statusTextColor,
-                              fontSize: 12.5,
-                            ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  currentVal,
+                                  style: TextStyle(
+                                    fontFamily: 'monospace',
+                                    fontWeight: FontWeight.bold,
+                                    color: statusTextColor,
+                                    fontSize: 12.5,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              if (evalResult != null) ...[
+                                const SizedBox(width: 4),
+                                Icon(
+                                  evalResult.isCorrect ? Icons.check_circle : Icons.cancel,
+                                  size: 15,
+                                  color: evalResult.isCorrect ? const Color(0xFF1BBC9B) : Colors.red,
+                                ),
+                              ],
+                            ],
+                          ),
+                        )
+                      else
+                        Text(
+                          'Choose an option below:',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontStyle: FontStyle.italic,
+                            color: Colors.grey.shade500,
                           ),
                         ),
-                        if (evalResult != null)
-                          Icon(
-                            evalResult.isCorrect ? Icons.check_circle : Icons.cancel,
-                            size: 16,
-                            color: evalResult.isCorrect ? const Color(0xFF1BBC9B) : Colors.red,
-                          ),
-                      ],
                     ],
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 10),
                   Wrap(
                     spacing: 8,
-                    runSpacing: 6,
+                    runSpacing: 8,
                     children: List.generate(blank.options.length, (optIdx) {
                       final opt = blank.options[optIdx];
                       final isSelected = currentVal == opt;
@@ -434,18 +474,23 @@ class _ProblemDetailScreenState extends State<ProblemDetailScreen> {
                             : const Color(0xFFE53935);
                       }
                       return ChoiceChip(
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        visualDensity: VisualDensity.compact,
                         label: Text(
                           '$labelPrefix. $opt',
                           style: TextStyle(
                             fontFamily: 'monospace',
                             fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                            fontSize: 12,
+                            fontSize: 12.5,
                             color: isSelected ? Colors.white : Colors.black87,
                           ),
                         ),
                         selected: isSelected,
                         selectedColor: chipSelectedColor,
-                        backgroundColor: Colors.grey.shade100,
+                        backgroundColor: Colors.white,
+                        side: BorderSide(
+                          color: isSelected ? Colors.transparent : Colors.grey.shade300,
+                        ),
                         onSelected: (_) {
                           setState(() {
                             controller?.text = opt;
@@ -463,7 +508,7 @@ class _ProblemDetailScreenState extends State<ProblemDetailScreen> {
     );
   }
 
-  Widget _buildQuestionItem(QuestionItem q, int blankIndex) {
+  Widget _buildQuestionItem(QuestionItem q, int blankIndex, int questionNumber, int totalQuestions) {
     final controller = _controllers[blankIndex];
     final currentVal = controller?.text.trim() ?? '';
 
@@ -489,87 +534,122 @@ class _ProblemDetailScreenState extends State<ProblemDetailScreen> {
       statusTextColor = evalResult.isCorrect ? const Color(0xFF0F5132) : const Color(0xFF842029);
     }
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+    return Container(
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFBFBFD),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFE2E8F0), width: 1.2),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 4,
+            offset: const Offset(0, 1),
+          ),
+        ],
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            q.text,
-            style: const TextStyle(
-              fontSize: 13.5,
-              fontWeight: FontWeight.w600,
-              color: Color(0xFF2B2B2B),
-              height: 1.35,
-            ),
-          ),
-          const SizedBox(height: 8),
           Wrap(
+            alignment: WrapAlignment.spaceBetween,
             crossAxisAlignment: WrapCrossAlignment.center,
             spacing: 8,
-            runSpacing: 4,
+            runSpacing: 6,
             children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade200,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                child: Text(
-                  'Blank [${q.placeholder}]',
-                  style: const TextStyle(
-                    fontSize: 11,
-                    fontFamily: 'monospace',
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black87,
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: AppTheme.primary.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(6),
+                      border: Border.all(color: AppTheme.primary.withValues(alpha: 0.2)),
+                    ),
+                    child: Text(
+                      'Q$questionNumber of $totalQuestions',
+                      style: const TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.bold,
+                        color: AppTheme.primary,
+                      ),
+                    ),
                   ),
-                ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade200,
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Text(
+                      'Blank [${q.placeholder}]',
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontFamily: 'monospace',
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black87,
+                      ),
+                    ),
+                  ),
+                ],
               ),
-              if (currentVal.isNotEmpty) ...[
-                Text(
-                  'Selected: ',
-                  style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
-                ),
+              if (currentVal.isNotEmpty)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+                  constraints: const BoxConstraints(maxWidth: 220),
                   decoration: BoxDecoration(
                     color: statusBg,
                     border: Border.all(color: statusBorder),
-                    borderRadius: BorderRadius.circular(4),
+                    borderRadius: BorderRadius.circular(6),
                   ),
-                  child: Text(
-                    currentVal,
-                    style: TextStyle(
-                      fontFamily: 'monospace',
-                      fontWeight: FontWeight.bold,
-                      fontSize: 12.5,
-                      color: statusTextColor,
-                    ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          currentVal,
+                          style: TextStyle(
+                            fontFamily: 'monospace',
+                            fontWeight: FontWeight.bold,
+                            fontSize: 12,
+                            color: statusTextColor,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      if (evalResult != null) ...[
+                        const SizedBox(width: 4),
+                        Icon(
+                          evalResult.isCorrect ? Icons.check_circle : Icons.cancel,
+                          size: 14,
+                          color: evalResult.isCorrect ? const Color(0xFF1BBC9B) : Colors.red,
+                        ),
+                      ],
+                    ],
                   ),
                 ),
-                if (evalResult != null)
-                  Icon(
-                    evalResult.isCorrect ? Icons.check_circle : Icons.cancel,
-                    size: 16,
-                    color: evalResult.isCorrect ? const Color(0xFF1BBC9B) : Colors.red,
-                  ),
-              ] else ...[
-                Text(
-                  'Select an option below:',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontStyle: FontStyle.italic,
-                    color: Colors.grey.shade500,
-                  ),
-                ),
-              ],
             ],
           ),
+          const SizedBox(height: 10),
+          Text(
+            q.text,
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: Color(0xFF2C3E50),
+              height: 1.45,
+            ),
+          ),
           if (q.options.isNotEmpty) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             Wrap(
               spacing: 8,
-              runSpacing: 6,
+              runSpacing: 8,
               children: List.generate(q.options.length, (optIdx) {
                 final opt = q.options[optIdx];
                 final isSelected = currentVal == opt;
@@ -582,6 +662,8 @@ class _ProblemDetailScreenState extends State<ProblemDetailScreen> {
                 }
 
                 return ChoiceChip(
+                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  visualDensity: VisualDensity.compact,
                   label: Text(
                     '$labelPrefix. $opt',
                     style: TextStyle(
@@ -593,7 +675,10 @@ class _ProblemDetailScreenState extends State<ProblemDetailScreen> {
                   ),
                   selected: isSelected,
                   selectedColor: chipSelectedColor,
-                  backgroundColor: Colors.grey.shade100,
+                  backgroundColor: Colors.white,
+                  side: BorderSide(
+                    color: isSelected ? Colors.transparent : Colors.grey.shade300,
+                  ),
                   onSelected: (_) {
                     setState(() {
                       controller?.text = opt;
