@@ -149,9 +149,8 @@ class _SubmissionExportModalState extends State<SubmissionExportModal> {
         content: _generatedText!,
       );
 
-      setState(() => _savedFile = file);
-
       if (mounted) {
+        setState(() => _savedFile = file);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             backgroundColor: const Color(0xFF1BBC9B),
@@ -184,10 +183,13 @@ class _SubmissionExportModalState extends State<SubmissionExportModal> {
 
   Future<void> _handleShare() async {
     if (_savedFile == null && _generatedText != null && _uniqueFilename != null) {
-      _savedFile = await TxtSubmissionService.saveSubmissionToFile(
+      final file = await TxtSubmissionService.saveSubmissionToFile(
         filename: _uniqueFilename!,
         content: _generatedText!,
       );
+      if (mounted) {
+        setState(() => _savedFile = file);
+      }
     }
 
     if (_savedFile == null || _submissionData == null) return;

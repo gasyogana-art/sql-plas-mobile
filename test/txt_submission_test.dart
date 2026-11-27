@@ -76,6 +76,22 @@ void main() {
       expect(dt.minute, 25);
       expect(dt.second, 30);
     });
+
+    test('saveRecordToFile sanitizes studentId with special characters', () async {
+      final file = await PlasStorageService.saveRecordToFile(
+        studentId: '1301/204:012*?#',
+        recordContent: 'mock record content',
+      );
+      expect(file.existsSync(), isTrue);
+      expect(file.path.contains('/'), isTrue); // path has dir separators
+      final filename = file.path.split(RegExp(r'[/\\]')).last;
+      expect(filename, 'V_CH1_1301_204_012___.txt');
+      expect(file.readAsStringSync(), 'mock record content');
+      // Clean up
+      try {
+        file.deleteSync();
+      } catch (_) {}
+    });
   });
 
   group('Full Submission Generation & Formatting Flow', () {

@@ -501,7 +501,7 @@ class TxtSubmissionService {
     required SubmissionStudentInfo studentInfo,
     Rect? sharePositionOrigin,
   }) async {
-    final filename = file.path.split(Platform.pathSeparator).last;
+    final filename = file.path.split(RegExp(r'[/\\]')).last;
     await Share.shareXFiles(
       [XFile(file.path, mimeType: 'text/plain')],
       subject: 'Submission ${studentInfo.courseName} - ${studentInfo.studentName} (${studentInfo.studentId})',

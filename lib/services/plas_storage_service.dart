@@ -163,7 +163,8 @@ class PlasStorageService {
     bool clearAfterSave = false,
   }) async {
     final uid = studentId.trim();
-    final filename = 'V_CH1_$uid.txt';
+    final sanitizedId = uid.replaceAll(RegExp(r'[^a-zA-Z0-9_-]'), '_');
+    final filename = 'V_CH1_${sanitizedId.isNotEmpty ? sanitizedId : "Student"}.txt';
 
     Directory dir;
     try {
