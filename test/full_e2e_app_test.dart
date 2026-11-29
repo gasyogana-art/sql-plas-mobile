@@ -184,6 +184,10 @@ void main() {
       // Record text should now contain student ID and answer details
       expect(find.byIcon(Icons.copy), findsOneWidget); // Copy button appears
 
+      // Scroll down to bring Save button into view
+      await tester.drag(find.byType(ListView).first, const Offset(0, -350));
+      await tester.pumpAndSettle();
+
       // Tap Save button -> alert dialog opens
       await tester.tap(find.widgetWithText(ElevatedButton, 'Save'));
       await tester.pumpAndSettle();
