@@ -266,13 +266,22 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(() => tester.view.resetPhysicalSize());
 
-      // Attempt Problem 1
+      // Attempt Problem 1 (Attempt 1 at 10:00:00)
       final p1 = await ProblemRepository.getProblemById(1);
       final res1 = PlasEvaluatorService.evaluateProblem(
         problem: p1!,
         userAnswers: {1: 'three_wires', 2: 'wire', 3: 'end', 4: 'a', 5: 'x', 6: 'assign'},
+        now: DateTime(2026, 11, 30, 10, 0, 0),
       );
       await PlasStorageService.saveAttempt(res1);
+
+      // Attempt Problem 1 again (Attempt 2 with improved answers at 10:01:00)
+      final res2 = PlasEvaluatorService.evaluateProblem(
+        problem: p1,
+        userAnswers: {1: 'three_wires', 2: 'module', 3: 'endmodule', 4: 'a', 5: 'b', 6: 'assign'},
+        now: DateTime(2026, 11, 30, 10, 1, 0),
+      );
+      await PlasStorageService.saveAttempt(res2);
 
       await tester.pumpWidget(
         const MaterialApp(
@@ -295,9 +304,10 @@ void main() {
       await tester.drag(find.byType(ListView).first, const Offset(0, -250));
       await tester.pumpAndSettle();
 
-      // Verify compact card exists
+      // Verify compact card exists ONCE and shows 2x attempt badge
       expect(find.text('#1'), findsOneWidget);
       expect(find.text('Start'), findsOneWidget);
+      expect(find.text('2x'), findsOneWidget);
       expect(find.text('1 Problems Recorded'), findsOneWidget);
 
       // Tap the row to expand

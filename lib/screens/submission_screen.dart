@@ -12,6 +12,7 @@ class ParsedRecordItem {
   final String timestamp;
   final double accuracy;
   final List<({String answer, bool isCorrect})> answers;
+  final int totalAttempts;
 
   ParsedRecordItem({
     required this.problemId,
@@ -19,6 +20,7 @@ class ParsedRecordItem {
     required this.timestamp,
     required this.accuracy,
     required this.answers,
+    this.totalAttempts = 1,
   });
 }
 
@@ -89,12 +91,12 @@ class _SubmissionScreenState extends State<SubmissionScreen> {
     final allProblems = await ProblemRepository.getProblems();
     final problemNameMap = {for (var p in allProblems) p.statement: p.name};
 
-    final parsed = <ParsedRecordItem>[];
+    final Map<String, List<({String timestamp, double accuracy, List<({String answer, bool isCorrect})> answers})>> groupedAttempts = {};
+
     for (final rec in rawRecords) {
       final keyParts = rec.key.split('\t');
       final statementId = keyParts[0].trim();
       final timeStr = keyParts.length > 1 ? keyParts[1].trim() : '';
-      final pName = problemNameMap[statementId] ?? 'Problem $statementId';
       final ansList = TxtSubmissionService.parseStorageValueAnswers(rec.value);
 
       double acc = 0.0;
@@ -106,12 +108,33 @@ class _SubmissionScreenState extends State<SubmissionScreen> {
         acc = (correctCount / ansList.length) * 100.0;
       }
 
-      parsed.add(ParsedRecordItem(
-        problemId: statementId,
-        problemName: pName,
+      groupedAttempts.putIfAbsent(statementId, () => []).add((
         timestamp: timeStr,
         accuracy: acc,
         answers: ansList,
+      ));
+    }
+
+    final sortedStatementIds = groupedAttempts.keys.toList()
+      ..sort((a, b) {
+        final intA = int.tryParse(a) ?? 0;
+        final intB = int.tryParse(b) ?? 0;
+        return intA.compareTo(intB);
+      });
+
+    final parsed = <ParsedRecordItem>[];
+    for (final statementId in sortedStatementIds) {
+      final attempts = groupedAttempts[statementId]!;
+      final latestAttempt = attempts.last;
+      final pName = problemNameMap[statementId] ?? 'Problem $statementId';
+
+      parsed.add(ParsedRecordItem(
+        problemId: statementId,
+        problemName: pName,
+        timestamp: latestAttempt.timestamp,
+        accuracy: latestAttempt.accuracy,
+        answers: latestAttempt.answers,
+        totalAttempts: attempts.length,
       ));
     }
 
@@ -648,15 +671,40 @@ class _SubmissionScreenState extends State<SubmissionScreen> {
               ),
             ),
           ),
-          title: Text(
-            item.problemName,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: Color(0xFF1E293B),
-            ),
+          title: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  item.problemName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF1E293B),
+                  ),
+                ),
+              ),
+              if (item.totalAttempts > 1) ...[
+                const SizedBox(width: 6),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF1F5F9),
+                    borderRadius: BorderRadius.circular(4),
+                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                  ),
+                  child: Text(
+                    '${item.totalAttempts}x',
+                    style: const TextStyle(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF64748B),
+                    ),
+                  ),
+                ),
+              ],
+            ],
           ),
           trailing: Row(
             mainAxisSize: MainAxisSize.min,
@@ -690,18 +738,36 @@ class _SubmissionScreenState extends State<SubmissionScreen> {
           ),
           children: [
             if (item.timestamp.isNotEmpty) ...[
-              Row(
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                runSpacing: 4,
                 children: [
-                  const Icon(Icons.access_time, size: 12, color: Color(0xFF94A3B8)),
-                  const SizedBox(width: 4),
-                  Text(
-                    item.timestamp,
-                    style: const TextStyle(
-                      fontSize: 11,
-                      color: Color(0xFF64748B),
-                      fontFamily: 'monospace',
-                    ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.access_time, size: 12, color: Color(0xFF94A3B8)),
+                      const SizedBox(width: 4),
+                      Text(
+                        item.timestamp,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: Color(0xFF64748B),
+                          fontFamily: 'monospace',
+                        ),
+                      ),
+                    ],
                   ),
+                  if (item.totalAttempts > 1)
+                    Text(
+                      '${item.totalAttempts} attempts',
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: Color(0xFF64748B),
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
                 ],
               ),
               const SizedBox(height: 8),
