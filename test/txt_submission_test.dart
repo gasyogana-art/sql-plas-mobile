@@ -308,17 +308,11 @@ void main() {
       expect(find.text('three_wires'), findsOneWidget);
       expect(find.text('assign'), findsOneWidget);
 
-      // Switch to Raw PLAS View
-      await tester.tap(find.text('Raw PLAS'));
-      await tester.pumpAndSettle();
-
-      // Verify raw text shows
-      expect(find.textContaining('Accuracy:'), findsOneWidget);
-
-      // Switch back to Cards
-      await tester.tap(find.text('Cards'));
-      await tester.pumpAndSettle();
-      expect(find.text('#1'), findsOneWidget);
+      // Verify Raw PLAS and Hash are NOT displayed (clean summary mode)
+      expect(find.text('Raw PLAS'), findsNothing);
+      expect(find.text('Cards'), findsNothing);
+      expect(find.textContaining('Hash:'), findsNothing);
+      expect(find.byIcon(Icons.copy), findsOneWidget);
 
       // Verify ZERO exceptions / overflows thrown across all steps
       expect(tester.takeException(), isNull);
