@@ -671,40 +671,41 @@ class _SubmissionScreenState extends State<SubmissionScreen> {
               ),
             ),
           ),
-          title: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  item.problemName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFF1E293B),
-                  ),
+          title: Text(
+            item.problemName,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: Color(0xFF1E293B),
+            ),
+          ),
+          subtitle: Padding(
+            padding: const EdgeInsets.only(top: 3),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.history_rounded,
+                  size: 13,
+                  color: item.totalAttempts > 1 ? const Color(0xFF2563EB) : const Color(0xFF64748B),
                 ),
-              ),
-              if (item.totalAttempts > 1) ...[
-                const SizedBox(width: 6),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFF1F5F9),
-                    borderRadius: BorderRadius.circular(4),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
-                  ),
+                const SizedBox(width: 4),
+                Flexible(
                   child: Text(
-                    '${item.totalAttempts}x',
-                    style: const TextStyle(
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF64748B),
+                    item.totalAttempts == 1 ? '1 Attempt' : '${item.totalAttempts} Attempts',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: item.totalAttempts > 1 ? const Color(0xFF1D4ED8) : const Color(0xFF64748B),
                     ),
                   ),
                 ),
               ],
-            ],
+            ),
           ),
           trailing: Row(
             mainAxisSize: MainAxisSize.min,

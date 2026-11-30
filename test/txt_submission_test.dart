@@ -304,10 +304,10 @@ void main() {
       await tester.drag(find.byType(ListView).first, const Offset(0, -250));
       await tester.pumpAndSettle();
 
-      // Verify compact card exists ONCE and shows 2x attempt badge
+      // Verify compact card exists ONCE and shows 2 Attempts badge
       expect(find.text('#1'), findsOneWidget);
       expect(find.text('Start'), findsOneWidget);
-      expect(find.text('2x'), findsOneWidget);
+      expect(find.text('2 Attempts'), findsOneWidget);
       expect(find.text('1 Problems Recorded'), findsOneWidget);
 
       // Tap the row to expand
