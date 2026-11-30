@@ -8,6 +8,7 @@ import 'package:verilog_plas/services/plas_storage_service.dart';
 import 'package:verilog_plas/services/problem_repository.dart';
 import 'package:verilog_plas/services/txt_submission_service.dart';
 import 'package:verilog_plas/widgets/submission_export_modal.dart';
+import 'package:verilog_plas/screens/submission_screen.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -248,6 +249,78 @@ void main() {
       await tester.drag(find.byType(ListView), const Offset(0, -300));
       await tester.pump();
       expect(find.text('TXT File Preview'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('SubmissionScreen Comprehensive UI & Logic Debugging Tests', () {
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      await PlasStorageService.clearRecords();
+      ProblemRepository.setCachedProblems(allProblems);
+    });
+
+    testWidgets('SubmissionScreen handles empty, narrow screen, compact cards and raw switch cleanly',
+        (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(320, 568); // Narrowest iPhone SE
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() => tester.view.resetPhysicalSize());
+
+      // Attempt Problem 1
+      final p1 = await ProblemRepository.getProblemById(1);
+      final res1 = PlasEvaluatorService.evaluateProblem(
+        problem: p1!,
+        userAnswers: {1: 'three_wires', 2: 'wire', 3: 'end', 4: 'a', 5: 'x', 6: 'assign'},
+      );
+      await PlasStorageService.saveAttempt(res1);
+
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: SubmissionScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Enter student ID
+      await tester.enterText(find.byType(TextField).first, '1301204012');
+      await tester.pumpAndSettle();
+
+      // Tap Show Record
+      await tester.tap(find.widgetWithText(OutlinedButton, 'Show Record'));
+      await tester.pumpAndSettle();
+
+      // Scroll down to bring problem card into view on narrow 568h screen
+      await tester.drag(find.byType(ListView).first, const Offset(0, -250));
+      await tester.pumpAndSettle();
+
+      // Verify compact card exists
+      expect(find.text('#1'), findsOneWidget);
+      expect(find.text('Start'), findsOneWidget);
+      expect(find.text('1 Problems Recorded'), findsOneWidget);
+
+      // Tap the row to expand
+      await tester.tap(find.text('Start'));
+      await tester.pumpAndSettle();
+
+      // Chips should now be visible
+      expect(find.text('three_wires'), findsOneWidget);
+      expect(find.text('assign'), findsOneWidget);
+
+      // Switch to Raw PLAS View
+      await tester.tap(find.text('Raw PLAS'));
+      await tester.pumpAndSettle();
+
+      // Verify raw text shows
+      expect(find.textContaining('Accuracy:'), findsOneWidget);
+
+      // Switch back to Cards
+      await tester.tap(find.text('Cards'));
+      await tester.pumpAndSettle();
+      expect(find.text('#1'), findsOneWidget);
+
+      // Verify ZERO exceptions / overflows thrown across all steps
       expect(tester.takeException(), isNull);
     });
   });

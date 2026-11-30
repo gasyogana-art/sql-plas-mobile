@@ -195,6 +195,8 @@ class _SubmissionScreenState extends State<SubmissionScreen> {
           setState(() {
             _recordController.text =
                 'Records saved and exported successfully!\nFile: ${savedFile.path}';
+            _parsedRecords = [];
+            _recordHash = null;
           });
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -592,7 +594,7 @@ class _SubmissionScreenState extends State<SubmissionScreen> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          'Hash: ${_recordHash!.substring(0, 16)}...${_recordHash!.substring(_recordHash!.length - 8)}',
+                          'Hash: ${_recordHash!.length > 24 ? '${_recordHash!.substring(0, 16)}...${_recordHash!.substring(_recordHash!.length - 8)}' : _recordHash!}',
                           style: const TextStyle(
                             fontSize: 11.5,
                             fontFamily: 'monospace',
@@ -711,13 +713,16 @@ class _SubmissionScreenState extends State<SubmissionScreen> {
                             decoration: const BoxDecoration(color: Color(0xFF27C93F), shape: BoxShape.circle),
                           ),
                           const SizedBox(width: 10),
-                          const Text(
-                            'PLAS Verification String',
-                            style: TextStyle(
-                              color: Color(0xFF94A3B8),
-                              fontSize: 11,
-                              fontFamily: 'monospace',
-                              fontWeight: FontWeight.bold,
+                          Expanded(
+                            child: Text(
+                              'PLAS Verification String',
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: Color(0xFF94A3B8),
+                                fontSize: 11,
+                                fontFamily: 'monospace',
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                         ],
