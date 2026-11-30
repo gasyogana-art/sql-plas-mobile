@@ -622,9 +622,42 @@ class _SubmissionScreenState extends State<SubmissionScreen> {
                 ),
 
               // Visual Problem Cards
-              if (_parsedRecords.isNotEmpty)
-                ..._parsedRecords.map((item) => _buildVisualRecordCard(item))
-              else
+              if (_parsedRecords.isNotEmpty) ...[
+                Container(
+                  margin: const EdgeInsets.only(bottom: 10),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF1F5F9),
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                  ),
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 8,
+                    runSpacing: 4,
+                    children: [
+                      Text(
+                        '${_parsedRecords.length} Problems Recorded',
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF334155),
+                        ),
+                      ),
+                      const Text(
+                        'Tap row to expand',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontStyle: FontStyle.italic,
+                          color: Color(0xFF64748B),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                ..._parsedRecords.map((item) => _buildVisualRecordCard(item)),
+              ] else
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
@@ -781,71 +814,76 @@ class _SubmissionScreenState extends State<SubmissionScreen> {
     final correctCount = item.answers.where((a) => a.isCorrect).length;
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE2E8F0), width: 1.2),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 3,
+            offset: const Offset(0, 1),
           ),
         ],
       ),
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Header Row: Problem Title + Accuracy Pill
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+      child: Material(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(10),
+        clipBehavior: Clip.antiAlias,
+        child: Theme(
+          data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+          child: ExpansionTile(
+          dense: true,
+          tilePadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 0),
+          childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+          leading: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF1F5F9),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Text(
+              '#${item.problemId}',
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 12,
+                color: Color(0xFF334155),
+              ),
+            ),
+          ),
+          title: Text(
+            item.problemName,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: Color(0xFF1E293B),
+            ),
+          ),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Problem #${item.problemId}: ${item.problemName}',
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF1E293B),
-                      ),
-                    ),
-                    if (item.timestamp.isNotEmpty) ...[
-                      const SizedBox(height: 4),
-                      Row(
-                        children: [
-                          const Icon(Icons.access_time, size: 13, color: Color(0xFF94A3B8)),
-                          const SizedBox(width: 4),
-                          Text(
-                            item.timestamp,
-                            style: const TextStyle(
-                              fontSize: 12,
-                              color: Color(0xFF64748B),
-                              fontFamily: 'monospace',
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ],
+              Text(
+                '$correctCount/${item.answers.length}',
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xFF64748B),
                 ),
               ),
               const SizedBox(width: 8),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
                   color: accBg,
+                  borderRadius: BorderRadius.circular(6),
                   border: Border.all(color: accBorder),
-                  borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
                   '${item.accuracy.toStringAsFixed(1)}%',
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold,
                     color: accColor,
                   ),
@@ -853,89 +891,65 @@ class _SubmissionScreenState extends State<SubmissionScreen> {
               ),
             ],
           ),
-
-          const SizedBox(height: 10),
-          // Accuracy Progress Bar
-          ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: LinearProgressIndicator(
-              value: (item.accuracy / 100.0).clamp(0.0, 1.0),
-              backgroundColor: const Color(0xFFF1F5F9),
-              valueColor: AlwaysStoppedAnimation<Color>(
-                item.accuracy == 100.0
-                    ? const Color(0xFF10B981)
-                    : (item.accuracy >= 60.0 ? const Color(0xFFF59E0B) : const Color(0xFFEF4444)),
-              ),
-              minHeight: 6,
-            ),
-          ),
-
-          const Divider(height: 20),
-
-          // Answers Header Row
-          Row(
-            children: [
-              const Expanded(
-                child: Text(
-                  'Submitted Answers:',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF64748B),
+          children: [
+            if (item.timestamp.isNotEmpty) ...[
+              Row(
+                children: [
+                  const Icon(Icons.access_time, size: 12, color: Color(0xFF94A3B8)),
+                  const SizedBox(width: 4),
+                  Text(
+                    item.timestamp,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: Color(0xFF64748B),
+                      fontFamily: 'monospace',
+                    ),
                   ),
-                ),
+                ],
               ),
-              Text(
-                '$correctCount/${item.answers.length} Correct',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                  color: item.accuracy == 100.0 ? const Color(0xFF047857) : const Color(0xFF64748B),
-                ),
-              ),
+              const SizedBox(height: 8),
             ],
-          ),
-          const SizedBox(height: 8),
-
-          // Answers Chips
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: item.answers.map((ans) {
-              final isCorrect = ans.isCorrect;
-              return Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-                decoration: BoxDecoration(
-                  color: isCorrect ? const Color(0xFFECFDF5) : const Color(0xFFFEF2F2),
-                  borderRadius: BorderRadius.circular(6),
-                  border: Border.all(
-                    color: isCorrect ? const Color(0xFF86EFAC) : const Color(0xFFFCA5A5),
+            // Answers Chips
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: item.answers.map((ans) {
+                final isCorrect = ans.isCorrect;
+                return Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: isCorrect ? const Color(0xFFECFDF5) : const Color(0xFFFEF2F2),
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(
+                      color: isCorrect ? const Color(0xFF86EFAC) : const Color(0xFFFCA5A5),
+                    ),
                   ),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      isCorrect ? Icons.check_circle : Icons.cancel,
-                      size: 14,
-                      color: isCorrect ? const Color(0xFF16A34A) : const Color(0xFFDC2626),
-                    ),
-                    const SizedBox(width: 5),
-                    Text(
-                      ans.answer,
-                      style: TextStyle(
-                        fontFamily: 'monospace',
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                        color: isCorrect ? const Color(0xFF14532D) : const Color(0xFF7F1D1D),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        isCorrect ? Icons.check_circle : Icons.cancel,
+                        size: 13,
+                        color: isCorrect ? const Color(0xFF16A34A) : const Color(0xFFDC2626),
                       ),
-                    ),
-                  ],
-                ),
-              );
-            }).toList(),
-          ),
-        ],
+                      const SizedBox(width: 4),
+                      Text(
+                        ans.answer,
+                        style: TextStyle(
+                          fontFamily: 'monospace',
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.bold,
+                          color: isCorrect ? const Color(0xFF14532D) : const Color(0xFF7F1D1D),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              }).toList(),
+            ),
+          ],
+        ),
+      ),
       ),
     );
   }
