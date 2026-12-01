@@ -2,7 +2,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:verilog_plas/models/evaluation_result.dart';
 import 'package:verilog_plas/screens/home_screen.dart';
 import 'package:verilog_plas/screens/submission_screen.dart';
 import 'package:verilog_plas/services/plas_evaluator_service.dart';

@@ -80,6 +80,19 @@ void main() {
           expect(tester.takeException(), isNull,
               reason: 'Evaluating Problem #${problem.id} must not produce any RenderFlex overflow');
 
+          // 4b. Verify all question boxes have identical uniform full width
+          if (problem.questions.length > 1) {
+            final firstBoxWidth = tester.getSize(find.byKey(const ValueKey('question_box_1'))).width;
+            for (int qNum = 2; qNum <= problem.questions.length; qNum++) {
+              final qBoxWidth = tester.getSize(find.byKey(ValueKey('question_box_$qNum'))).width;
+              expect(
+                qBoxWidth,
+                closeTo(firstBoxWidth, 0.01),
+                reason: 'Problem #${problem.id} Q$qNum box width ($qBoxWidth) must equal Q1 box width ($firstBoxWidth)',
+              );
+            }
+          }
+
           // 5. Check geometry of ChoiceChips: no two chips should overlap
           final chipElements = chips.evaluate().toList();
           for (int i = 0; i < chipElements.length; i++) {

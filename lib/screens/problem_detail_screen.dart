@@ -284,7 +284,7 @@ class _ProblemDetailScreenState extends State<ProblemDetailScreen> {
       ),
       padding: const EdgeInsets.all(14),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
@@ -335,7 +335,7 @@ class _ProblemDetailScreenState extends State<ProblemDetailScreen> {
       ),
       padding: const EdgeInsets.all(14),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: const [
@@ -379,6 +379,8 @@ class _ProblemDetailScreenState extends State<ProblemDetailScreen> {
             }
 
             return Container(
+              key: ValueKey('blank_box_${blank.index}'),
+              width: double.infinity,
               margin: const EdgeInsets.only(bottom: 14),
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
@@ -387,7 +389,7 @@ class _ProblemDetailScreenState extends State<ProblemDetailScreen> {
                 border: Border.all(color: const Color(0xFFE2E8F0)),
               ),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Wrap(
                     alignment: WrapAlignment.spaceBetween,
@@ -535,6 +537,8 @@ class _ProblemDetailScreenState extends State<ProblemDetailScreen> {
     }
 
     return Container(
+      key: ValueKey('question_box_$questionNumber'),
+      width: double.infinity,
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -550,7 +554,7 @@ class _ProblemDetailScreenState extends State<ProblemDetailScreen> {
         ],
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Wrap(
             alignment: WrapAlignment.spaceBetween,
