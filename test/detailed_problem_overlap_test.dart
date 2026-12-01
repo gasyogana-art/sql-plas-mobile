@@ -80,15 +80,27 @@ void main() {
           expect(tester.takeException(), isNull,
               reason: 'Evaluating Problem #${problem.id} must not produce any RenderFlex overflow');
 
-          // 4b. Verify all question boxes have identical uniform full width
-          if (problem.questions.length > 1) {
-            final firstBoxWidth = tester.getSize(find.byKey(const ValueKey('question_box_1'))).width;
-            for (int qNum = 2; qNum <= problem.questions.length; qNum++) {
+          // 4b. Verify all question boxes and code blank boxes fill identical full width
+          // Page padding (16*2=32) + Card border (1*2=2) + Card padding (14*2=28) = 62
+          final expectedInnerBoxWidth = size.width - 62.0;
+          if (problem.questions.isNotEmpty) {
+            for (int qNum = 1; qNum <= problem.questions.length; qNum++) {
               final qBoxWidth = tester.getSize(find.byKey(ValueKey('question_box_$qNum'))).width;
               expect(
                 qBoxWidth,
-                closeTo(firstBoxWidth, 0.01),
-                reason: 'Problem #${problem.id} Q$qNum box width ($qBoxWidth) must equal Q1 box width ($firstBoxWidth)',
+                closeTo(expectedInnerBoxWidth, 0.5),
+                reason: 'Problem #${problem.id} Q$qNum box width ($qBoxWidth) must equal full inner width ($expectedInnerBoxWidth)',
+              );
+            }
+          }
+          for (final inp in problem.inputs) {
+            final blankFinder = find.byKey(ValueKey('blank_box_${inp.index}'));
+            if (blankFinder.evaluate().isNotEmpty) {
+              final bBoxWidth = tester.getSize(blankFinder).width;
+              expect(
+                bBoxWidth,
+                closeTo(expectedInnerBoxWidth, 0.5),
+                reason: 'Problem #${problem.id} Blank ${inp.index} box width ($bBoxWidth) must equal full inner width ($expectedInnerBoxWidth)',
               );
             }
           }
