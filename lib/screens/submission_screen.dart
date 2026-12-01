@@ -654,8 +654,8 @@ class _SubmissionScreenState extends State<SubmissionScreen> {
           data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
           child: ExpansionTile(
           dense: true,
-          tilePadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 0),
-          childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+          tilePadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+          childrenPadding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
           leading: Container(
             padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
             decoration: BoxDecoration(
@@ -683,59 +683,63 @@ class _SubmissionScreenState extends State<SubmissionScreen> {
           ),
           subtitle: Padding(
             padding: const EdgeInsets.only(top: 3),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.history_rounded,
-                  size: 13,
-                  color: item.totalAttempts > 1 ? const Color(0xFF2563EB) : const Color(0xFF64748B),
-                ),
-                const SizedBox(width: 4),
-                Flexible(
-                  child: Text(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.history_rounded,
+                    size: 13,
+                    color: item.totalAttempts > 1 ? const Color(0xFF2563EB) : const Color(0xFF64748B),
+                  ),
+                  const SizedBox(width: 4),
+                  Text(
                     item.totalAttempts == 1 ? '1 Attempt' : '${item.totalAttempts} Attempts',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
                       color: item.totalAttempts > 1 ? const Color(0xFF1D4ED8) : const Color(0xFF64748B),
                     ),
                   ),
+                ],
+              ),
+            ),
+          ),
+          trailing: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerRight,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  '$correctCount/${item.answers.length}',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF64748B),
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
+                  decoration: BoxDecoration(
+                    color: accBg,
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(color: accBorder),
+                  ),
+                  child: Text(
+                    '${item.accuracy.toStringAsFixed(1)}%',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: accColor,
+                    ),
+                  ),
                 ),
               ],
             ),
-          ),
-          trailing: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                '$correctCount/${item.answers.length}',
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF64748B),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
-                  color: accBg,
-                  borderRadius: BorderRadius.circular(6),
-                  border: Border.all(color: accBorder),
-                ),
-                child: Text(
-                  '${item.accuracy.toStringAsFixed(1)}%',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    color: accColor,
-                  ),
-                ),
-              ),
-            ],
           ),
           children: [
             if (item.timestamp.isNotEmpty) ...[
@@ -745,20 +749,24 @@ class _SubmissionScreenState extends State<SubmissionScreen> {
                 spacing: 8,
                 runSpacing: 4,
                 children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.access_time, size: 12, color: Color(0xFF94A3B8)),
-                      const SizedBox(width: 4),
-                      Text(
-                        item.timestamp,
-                        style: const TextStyle(
-                          fontSize: 11,
-                          color: Color(0xFF64748B),
-                          fontFamily: 'monospace',
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.access_time, size: 12, color: Color(0xFF94A3B8)),
+                        const SizedBox(width: 4),
+                        Text(
+                          item.timestamp,
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: Color(0xFF64748B),
+                            fontFamily: 'monospace',
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                   if (item.totalAttempts > 1)
                     Text(
