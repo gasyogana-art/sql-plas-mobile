@@ -48,8 +48,12 @@ export default function VerilogCodeView({
   if (!problem.code_template || !problem.code_template.trim()) return null;
 
   const lines = problem.code_template.split('\n');
-  const findEval = (blankIndex) =>
-    lastEvaluation ? lastEvaluation.blankResults.find((r) => r.index === blankIndex) || null : null;
+  const findActiveEval = (blankIndex, currentVal) => {
+    if (!lastEvaluation) return null;
+    const ev = lastEvaluation.blankResults.find((r) => r.index === blankIndex) || null;
+    if (!ev) return null;
+    return String(ev.userAnswer || '').trim() === String(currentVal || '').trim() ? ev : null;
+  };
 
   return (
     <section className="code-editor-card" aria-label="Verilog HDL Code">
@@ -87,7 +91,7 @@ export default function VerilogCodeView({
               options: []
             };
             const val = (userAnswers[blank.index] || '').trim();
-            const ev = findEval(blank.index);
+            const ev = findActiveEval(blank.index, val);
             let cls = val ? 'filled' : '';
             if (ev) cls = ev.isCorrect ? 'correct' : 'incorrect';
 

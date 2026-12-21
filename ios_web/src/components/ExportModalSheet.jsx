@@ -17,7 +17,7 @@ import {
   shareOrDownloadTextFile
 } from '../services/txtSubmission.js';
 
-export default function ExportModalSheet({ open, problems, onClose, onNotify }) {
+export default function ExportModalSheet({ open, problems, onClose, onNotify, onProfileUpdated }) {
   const [studentId, setUid] = useState('');
   const [studentName, setName] = useState('');
   const [courseName, setCourse] = useState('');
@@ -42,6 +42,7 @@ export default function ExportModalSheet({ open, problems, onClose, onNotify }) 
     setStudentId(uid);
     if (name) setStudentName(name);
     if (course) setCourseName(course);
+    if (onProfileUpdated) onProfileUpdated();
 
     const records = getAllRecords();
     if (records.length === 0) {

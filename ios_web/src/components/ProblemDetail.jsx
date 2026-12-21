@@ -12,8 +12,13 @@ export default function ProblemDetail({
   onOpenBlankPicker,
   onNavigateProblem
 }) {
-  const findEval = (blankIndex) =>
-    lastEvaluation ? lastEvaluation.blankResults.find((r) => r.index === blankIndex) || null : null;
+  const findActiveEval = (blankIndex, currentVal) => {
+    if (!lastEvaluation) return null;
+    const ev = lastEvaluation.blankResults.find((r) => r.index === blankIndex) || null;
+    if (!ev) return null;
+    // Only keep green/red evaluation badge if the user hasn't changed their selection since last submit
+    return String(ev.userAnswer || '').trim() === String(currentVal || '').trim() ? ev : null;
+  };
 
   const codeBlanks = (problem.inputs || []).filter(
     (inp) =>
@@ -115,7 +120,7 @@ export default function ProblemDetail({
           <div className="question-list">
             {codeBlanks.map((blank) => {
               const val = (userAnswers[blank.index] || '').trim();
-              const ev = findEval(blank.index);
+              const ev = findActiveEval(blank.index, val);
               const evCls = ev ? (ev.isCorrect ? 'correct' : 'incorrect') : '';
               return (
                 <div key={blank.index} className="question-box" data-blank-box={blank.index}>
@@ -178,7 +183,7 @@ export default function ProblemDetail({
             {questions.map((q, idx) => {
               const blankIndex = q.blank_index != null ? q.blank_index : idx + 1;
               const val = (userAnswers[blankIndex] || '').trim();
-              const ev = findEval(blankIndex);
+              const ev = findActiveEval(blankIndex, val);
               const evCls = ev ? (ev.isCorrect ? 'correct' : 'incorrect') : '';
 
               return (

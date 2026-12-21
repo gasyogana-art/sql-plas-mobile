@@ -316,6 +316,7 @@ export default function App() {
         problems={problems}
         onClose={() => setExportSheetOpen(false)}
         onNotify={showToast}
+        onProfileUpdated={() => setRecordVersion((v) => v + 1)}
       />
 
       <BlankPickerSheet
