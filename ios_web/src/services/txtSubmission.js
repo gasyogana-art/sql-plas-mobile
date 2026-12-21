@@ -138,13 +138,23 @@ export function buildSubmissionData({ problems, studentId, studentName, courseNa
 
     const questions = problem.questions || [];
     const inputs = problem.inputs || [];
-    const totalProblemQuestions = questions.length > 0 ? questions.length : inputs.length;
+    const questionTextByBlank = {};
+    questions.forEach((q, qi) => {
+      const bIdx = q.blank_index != null ? q.blank_index : qi + 1;
+      questionTextByBlank[bIdx] = q.text;
+    });
+
+    const totalProblemQuestions = inputs.length > 0 ? inputs.length : questions.length;
     const items = [];
     let problemCorrect = 0;
 
     for (let i = 0; i < totalProblemQuestions; i++) {
-      const qText = i < questions.length ? questions[i].text : `Question #${i + 1}`;
-      const userAnswer = i < parsedAnswers.length ? parsedAnswers[i].answer : '[Not Answered]';
+      const inp = inputs[i];
+      const qText =
+        (inp && questionTextByBlank[inp.index]) ||
+        (inp ? `Code Blank [${inp.placeholder}]` : (i < questions.length ? questions[i].text : `Question #${i + 1}`));
+      const rawAns = i < parsedAnswers.length ? parsedAnswers[i].answer : '';
+      const userAnswer = rawAns !== '' ? rawAns : '[Not Answered]';
       const isCorrect = i < parsedAnswers.length ? parsedAnswers[i].isCorrect : false;
       if (isCorrect) problemCorrect++;
       items.push({

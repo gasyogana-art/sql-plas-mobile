@@ -44,7 +44,9 @@ export default function SubmissionTab({
   }, [recordVersion]);
 
   const persistInputs = (uidVal = studentId, nameVal = studentName, courseVal = courseName) => {
-    setStudentId(uidVal);
+    if (String(uidVal || '').trim().toLowerCase() !== 'r207clear') {
+      setStudentId(uidVal);
+    }
     setStudentName(nameVal);
     if (courseVal && courseVal.trim()) setCourseName(courseVal);
   };
@@ -159,7 +161,7 @@ export default function SubmissionTab({
       <>
         <div className="record-summary-bar">
           <strong>
-            {parsedRecords.length} Problems Recorded
+            {parsedRecords.length} {parsedRecords.length === 1 ? 'Problem' : 'Problems'} Recorded
           </strong>
           <div className="record-summary-actions">
             <span style={{ fontStyle: 'italic' }}>Tap row to expand</span>
@@ -288,7 +290,9 @@ export default function SubmissionTab({
               enterKeyHint="next"
               onChange={(e) => {
                 setUid(e.target.value);
-                setStudentId(e.target.value);
+                if (e.target.value.trim().toLowerCase() !== 'r207clear') {
+                  setStudentId(e.target.value);
+                }
               }}
             />
             {studentId && (

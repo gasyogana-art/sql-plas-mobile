@@ -233,6 +233,9 @@ body {
   background: #FFFFFF;
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   transform: translateX(-100%);
   transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
   box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);
@@ -1723,6 +1726,8 @@ body.detail-mode .app-bottom-nav {
   font-weight: 700;
   color: #1E293B;
   margin-top: 2px;
+  line-height: 1.25;
+  overflow-wrap: break-word;
 }
 
 .export-preview-pre {
@@ -1766,9 +1771,10 @@ body.detail-mode .app-bottom-nav {
 .ios-alert-box {
   width: 100%;
   max-width: 310px;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
   background: #FFFFFF;
   border-radius: 14px;
-  overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
 }
 
@@ -1982,8 +1988,9 @@ body.detail-mode .app-bottom-nav {
   .app-bar-title { font-size: 15px; }
   .app-bar-top-btn { padding: 0 10px; font-size: 12px; height: 34px; }
   .app-bar-icon-btn { width: 38px; height: 38px; }
-  .plas-col-no { width: 32px; }
-  .plas-col-remark { width: 78px; }
+  .plas-col-no { width: 30px; }
+  .plas-col-remark { width: 82px; }
+  .remark-badge { font-size: 10.5px; padding: 3px 6px; }
   .option-chip { font-size: 12px; padding: 7px 10px; }
   .record-card-header { padding: 10px 8px; gap: 6px; }
   .record-right { gap: 5px; }
