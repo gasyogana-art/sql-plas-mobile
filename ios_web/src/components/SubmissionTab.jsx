@@ -34,7 +34,6 @@ export default function SubmissionTab({
     setName(getStudentName());
     setCourse(getCourseName());
     if (recordVersion > 0 && recordText) {
-      // Clear stale view when records were reset externally
       const fresh = generateRecordText(getStudentId());
       if (fresh.startsWith('No records found')) {
         setRecordText('');
@@ -121,14 +120,14 @@ export default function SubmissionTab({
     if (!recordText) {
       return (
         <div className="ios-notice-box neutral">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ color: '#AEAEB2', marginBottom: 4 }}>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ color: '#94A3B8', marginBottom: 4 }}>
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
             <polyline points="14 2 14 8 20 8" />
             <line x1="16" y1="13" x2="8" y2="13" />
             <line x1="16" y1="17" x2="8" y2="17" />
           </svg>
           <div>
-            Your answer records will appear here after tapping <strong>Show Record</strong>.
+            Your answer records will appear here after clicking &quot;Show Record&quot;
           </div>
         </div>
       );
@@ -138,7 +137,7 @@ export default function SubmissionTab({
       return (
         <div className="ios-notice-box warn">
           <strong>⚠</strong>
-          <span>Please fill in your Student ID first.</span>
+          <span>Fill in Student ID</span>
         </div>
       );
     }
@@ -160,7 +159,7 @@ export default function SubmissionTab({
       <>
         <div className="record-summary-bar">
           <strong>
-            {parsedRecords.length} Problem{parsedRecords.length === 1 ? '' : 's'} Recorded
+            {parsedRecords.length} Problems Recorded
           </strong>
           <div className="record-summary-actions">
             <span style={{ fontStyle: 'italic' }}>Tap row to expand</span>
@@ -249,21 +248,34 @@ export default function SubmissionTab({
 
   return (
     <div className="view-tab-in">
-      <div className="ios-large-title-wrap">
-        <h1 className="ios-large-title">Submission</h1>
-        <p className="ios-subtitle">Review your attempts and export your submission file</p>
+      {/* Header matching SubmissionScreen */}
+      <div className="screen-title-row">
+        <svg className="screen-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M22 2L11 13" />
+          <path d="M22 2L15 22L11 13L2 9L22 2Z" />
+        </svg>
+        <h1 className="screen-title-text">Submission</h1>
       </div>
 
-      <div className="ios-section-label">
-        <span className="ios-step-badge">1</span>
-        <span>Student Information</span>
+      {/* Step 1: Enter your Student ID */}
+      <div className="plas-step-row">
+        <span className="plas-step-badge">1</span>
+        <span className="plas-step-label">Enter your Student ID</span>
       </div>
-      <div className="ios-form-group">
-        <div className="ios-form-row">
-          <label className="ios-form-label" htmlFor="input-student-id">
-            Student ID <span className="req">*</span>
+
+      <div className="plas-fields-stack">
+        <div className="plas-outlined-field">
+          <label className="plas-field-caption" htmlFor="input-student-id">
+            Student ID *
           </label>
-          <div className="ios-input-wrap">
+          <div className="plas-field-input-row">
+            <svg className="plas-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <circle cx="9" cy="10" r="2" />
+              <line x1="15" y1="8" x2="17" y2="8" />
+              <line x1="15" y1="12" x2="17" y2="12" />
+              <path d="M7 16c.5-1.5 1.8-2 2-2s1.5.5 2 2" />
+            </svg>
             <input
               id="input-student-id"
               className="ios-input"
@@ -295,11 +307,15 @@ export default function SubmissionTab({
           </div>
         </div>
 
-        <div className="ios-form-row">
-          <label className="ios-form-label" htmlFor="input-student-name">
+        <div className="plas-outlined-field">
+          <label className="plas-field-caption" htmlFor="input-student-name">
             Student Name
           </label>
-          <div className="ios-input-wrap">
+          <div className="plas-field-input-row">
+            <svg className="plas-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
             <input
               id="input-student-name"
               className="ios-input"
@@ -329,17 +345,21 @@ export default function SubmissionTab({
           </div>
         </div>
 
-        <div className="ios-form-row">
-          <label className="ios-form-label" htmlFor="input-course-name">
+        <div className="plas-outlined-field">
+          <label className="plas-field-caption" htmlFor="input-course-name">
             Course Name
           </label>
-          <div className="ios-input-wrap">
+          <div className="plas-field-input-row">
+            <svg className="plas-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
             <input
               id="input-course-name"
               className="ios-input"
               type="text"
               value={courseName}
-              placeholder="Hardware Description Language (Verilog HDL)"
+              placeholder="e.g. Hardware Description Language"
               enterKeyHint="done"
               onChange={(e) => {
                 setCourse(e.target.value);
@@ -350,9 +370,10 @@ export default function SubmissionTab({
         </div>
       </div>
 
-      <div className="ios-section-label">
-        <span className="ios-step-badge">2</span>
-        <span>Answer Records</span>
+      {/* Step 2: Display your answer records */}
+      <div className="plas-step-row">
+        <span className="plas-step-badge">2</span>
+        <span className="plas-step-label">Display your answer records</span>
       </div>
       <div style={{ marginBottom: 10 }}>
         <button
@@ -370,9 +391,10 @@ export default function SubmissionTab({
       </div>
       <div id="records-container">{renderRecordsSection()}</div>
 
-      <div className="ios-section-label">
-        <span className="ios-step-badge">3</span>
-        <span>Save &amp; Export Record File</span>
+      {/* Step 3: Save & Export Record File */}
+      <div className="plas-step-row">
+        <span className="plas-step-badge">3</span>
+        <span className="plas-step-label">Save &amp; Export Record File</span>
       </div>
       <div className="ios-btn-stack">
         <button
@@ -395,7 +417,7 @@ export default function SubmissionTab({
 
         <button
           type="button"
-          className="ios-btn ios-btn-dark"
+          className="ios-btn ios-btn-success"
           id="btn-save-plas"
           onClick={handleSavePlas}
         >
@@ -404,11 +426,12 @@ export default function SubmissionTab({
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
-          <span>Save PLAS Format (.txt)</span>
+          <span>Save</span>
         </button>
       </div>
 
-      <div className="knowledge-callout" style={{ marginTop: 16 }}>
+      {/* Instruction Box matching Flutter (#E8F4F8) */}
+      <div className="knowledge-callout" style={{ marginTop: 20 }}>
         <div className="knowledge-callout-title">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="10" />
@@ -418,7 +441,7 @@ export default function SubmissionTab({
           <span>Instructions</span>
         </div>
         <p className="knowledge-callout-body">
-          {`1. Enter your Student ID, Name, and Course Name.\n2. Tap "Show Record" to review your attempts per problem.\n3. Tap "Generate TXT Submission" to export or share via iOS Share Sheet (Files, Mail, AirDrop, Teams, WhatsApp), or tap "Save PLAS Format" for the raw V_CH1_<ID>.txt file.`}
+          {`1. Input your Student ID, Name, and Course Name.\n2. Tap "Generate TXT Submission" to produce a clean submission report containing your student info, question answers, grades, and accuracy summary, ready to save to your device or share via Email and Microsoft Teams.\n3. Alternatively, tap "Save" to export the raw V_CH1_<StudentID>.txt hash file.`}
         </p>
       </div>
     </div>

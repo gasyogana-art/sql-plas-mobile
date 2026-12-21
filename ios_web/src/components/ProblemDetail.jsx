@@ -47,7 +47,7 @@ export default function ProblemDetail({
                 <circle cx="8.5" cy="8.5" r="1.5" />
                 <polyline points="21 15 16 10 5 21" />
               </svg>
-              <span>Circuit Diagrams ({problem.images.length})</span>
+              <span>Circuit Diagrams / Waveforms ({problem.images.length})</span>
             </div>
             <span className="ios-card-header-hint">Tap to zoom</span>
           </div>

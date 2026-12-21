@@ -1,13 +1,13 @@
 {
-  "name": "VerilogPLAS — iOS Edition",
+  "name": "Offline VPLAS — Verilog HDL",
   "short_name": "VerilogPLAS",
-  "description": "Programming Learning Assistant System for Verilog HDL (Chapter 1) optimized for iPhone & iOS Safari.",
+  "description": "Programming Learning Assistant System (PLAS) for Verilog HDL (Chapter 1).",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#F2F2F7",
-  "theme_color": "#F2F2F7",
+  "background_color": "#F8F9FA",
+  "theme_color": "#1E212D",
   "icons": [
     {
       "src": "assets/icons/icon-192.png",

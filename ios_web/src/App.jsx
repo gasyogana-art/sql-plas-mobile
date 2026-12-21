@@ -7,6 +7,7 @@ import {
   saveAttempt
 } from './services/plasStorage.js';
 import NavBar from './components/NavBar.jsx';
+import DrawerMenu from './components/DrawerMenu.jsx';
 import TabBar from './components/TabBar.jsx';
 import ProblemsTab from './components/ProblemsTab.jsx';
 import ProblemDetail from './components/ProblemDetail.jsx';
@@ -24,7 +25,7 @@ export default function App() {
   const [loadError, setLoadError] = useState('');
 
   const [activeTab, setActiveTab] = useState('problems');
-  const [filter, setFilter] = useState('all');
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const [currentProblemId, setCurrentProblemId] = useState(null);
   const [userAnswers, setUserAnswers] = useState({});
   const [lastEvaluation, setLastEvaluation] = useState(null);
@@ -77,12 +78,13 @@ export default function App() {
   }, [currentProblemId]);
 
   useEffect(() => {
-    const anyOverlay = exportSheetOpen || Boolean(pickerBlank) || lightbox.open || resetAlertOpen;
+    const anyOverlay =
+      drawerOpen || exportSheetOpen || Boolean(pickerBlank) || lightbox.open || resetAlertOpen;
     document.body.style.overflow = anyOverlay ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [exportSheetOpen, pickerBlank, lightbox.open, resetAlertOpen]);
+  }, [drawerOpen, exportSheetOpen, pickerBlank, lightbox.open, resetAlertOpen]);
 
   // iOS Safari virtual keyboard handling via visualViewport
   useEffect(() => {
@@ -197,6 +199,12 @@ export default function App() {
     setUserAnswers((prev) => ({ ...prev, [blankIndex]: value }));
   };
 
+  const handleClearAnswers = () => {
+    setUserAnswers({});
+    setLastEvaluation(null);
+    showToast('Answers cleared', 'info', 1400);
+  };
+
   const handleSubmitAnswer = () => {
     if (!currentProblem) return;
     const result = evaluateProblem(currentProblem, userAnswers, new Date());
@@ -219,15 +227,14 @@ export default function App() {
     clearRecords();
     setResetAlertOpen(false);
     setRecordVersion((v) => v + 1);
-    showToast('All local records cleared', 'info');
+    showToast('All records cleared successfully.', 'info');
   };
 
   return (
     <>
       <NavBar
-        activeTab={activeTab}
         currentProblem={currentProblem}
-        totalProblems={problems.length}
+        onOpenDrawer={() => setDrawerOpen(true)}
         onBack={() => {
           setCurrentProblemId(null);
           window.scrollTo(0, 0);
@@ -239,6 +246,14 @@ export default function App() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }
         }}
+        onClearAnswers={handleClearAnswers}
+      />
+
+      <DrawerMenu
+        open={drawerOpen}
+        activeTab={activeTab}
+        onSelectTab={handleSelectTab}
+        onClose={() => setDrawerOpen(false)}
       />
 
       <main className="ios-main" role="main">
@@ -274,8 +289,6 @@ export default function App() {
             problems={problems}
             statusMap={statusMap}
             stats={stats}
-            filter={filter}
-            onFilterChange={setFilter}
             onOpenProblem={handleOpenProblem}
           />
         ) : activeTab === 'submission' ? (

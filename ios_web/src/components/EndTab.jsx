@@ -1,27 +1,21 @@
 import React from 'react';
 
 export default function EndTab({ stats, onOpenExportSheet, onContinue, onRequestReset }) {
-  const isStandalone =
-    window.navigator.standalone === true ||
-    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-
   return (
     <div className="view-tab-in">
-      <div className="ios-large-title-wrap">
-        <h1 className="ios-large-title">Overview</h1>
-        <p className="ios-subtitle">CH1 Verilog Introduction session progress</p>
+      {/* Header matching EndScreen */}
+      <div className="screen-title-row">
+        <svg className="screen-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+          <line x1="4" y1="22" x2="4" y2="15" />
+        </svg>
+        <h1 className="screen-title-text">End &amp; Session Overview</h1>
       </div>
 
+      {/* Session Summary Card matching Flutter */}
       <section className="ios-card ios-card-padded">
-        <div className="ios-card-header">
-          <div className="ios-card-header-title">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
-              <line x1="4" y1="22" x2="4" y2="15" />
-            </svg>
-            <span>Session Progress</span>
-          </div>
-          <span className="ios-progress-pct">{stats.pct}%</span>
+        <div style={{ fontWeight: 700, fontSize: 14, color: '#212529', marginBottom: 14 }}>
+          CH1 Verilog Introduction Progress
         </div>
 
         <div className="progress-metrics">
@@ -39,20 +33,16 @@ export default function EndTab({ stats, onOpenExportSheet, onContinue, onRequest
           </div>
         </div>
 
-        <div className="ios-progress-bar-wrap">
-          <div className="ios-progress-track">
-            <div className="ios-progress-fill" style={{ width: `${stats.pct}%` }} />
-          </div>
-          <span className="ios-progress-pct">
-            {stats.completed}/{stats.total}
-          </span>
+        <div className="plas-progress-track" style={{ height: 8 }}>
+          <div className="plas-progress-fill" style={{ width: `${stats.pct}%` }} />
         </div>
       </section>
 
+      {/* Action Buttons matching Flutter colors (#28A745 green, #1BBC9B teal, red outlined) */}
       <div className="ios-btn-stack">
         <button
           type="button"
-          className="ios-btn ios-btn-dark"
+          className="ios-btn ios-btn-success"
           id="end-btn-export"
           onClick={onOpenExportSheet}
         >
@@ -69,6 +59,10 @@ export default function EndTab({ stats, onOpenExportSheet, onContinue, onRequest
           id="end-btn-continue"
           onClick={onContinue}
         >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
           <span>Continue Solving Problems</span>
         </button>
 
@@ -78,32 +72,25 @@ export default function EndTab({ stats, onOpenExportSheet, onContinue, onRequest
           id="end-btn-reset"
           onClick={onRequestReset}
         >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+          </svg>
           <span>Reset All Local Records</span>
         </button>
       </div>
 
-      {!isStandalone && (
-        <div className="pwa-tip-card">
-          <h3 className="pwa-tip-title">
-            <span>📱 Install Like a Native iOS App</span>
-          </h3>
-          <p className="pwa-tip-text">
-            In Safari on iPhone, tap the <strong>Share</strong> button at the bottom bar, then choose{' '}
-            <strong>Add to Home Screen</strong>. VerilogPLAS will launch full-screen with offline support.
-          </p>
+      {/* About PLAS matching Flutter */}
+      <section className="ios-card ios-card-padded" style={{ marginTop: 20 }}>
+        <div style={{ fontSize: 13.5, fontWeight: 700, color: '#212529', marginBottom: 6 }}>
+          About PLAS (Verilog)
         </div>
-      )}
-
-      <section className="ios-card ios-card-padded" style={{ marginTop: 14 }}>
-        <div style={{ fontSize: 14, fontWeight: 700, marginBottom: 6 }}>
-          About PLAS (Verilog · React iOS Web)
-        </div>
-        <div style={{ fontSize: 13, color: 'var(--ios-label-secondary)', lineHeight: 1.5 }}>
+        <div style={{ fontSize: 12.5, color: '#64748B', lineHeight: 1.5 }}>
           Programming Learning Assistant System (PLAS) for Verilog HDL.
           <br />
           Based on Okayama University Funabiki Lab offline VPLAS system.
           <br />
-          Built with React + HTML5 + CSS3, optimized for iPhone Safari, Safe Area, Dynamic Island, and offline PWA support.
+          Adapted for iOS &amp; Android mobile smartphones with React + HTML5 + CSS3.
         </div>
       </section>
     </div>
